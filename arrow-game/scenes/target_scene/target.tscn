@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://73fmgseap715" path="res://scenes/target_scene/sync_ring_sizes.gd" id="2_2bhhf"]
 [ext_resource type="Script" uid="uid://dxke6eobgbs51" path="res://scenes/target_scene/set_ring_sizes.gd" id="2_ql0dj"]
 [ext_resource type="Script" uid="uid://b5n8m5utecfk5" path="res://scripts/cam_guide.gd" id="4_3vybu"]
+[ext_resource type="Material" uid="uid://by4osdkiyp1kw" path="res://materials/cool_glow_overlay.tres" id="4_quol7"]
 [ext_resource type="Script" uid="uid://bk3yy27jmcsoc" path="res://scenes/target_scene/ring_glow.gd" id="5_77gyq"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_w6r2s"]
@@ -29,12 +30,11 @@ top_radius = 1.0
 bottom_radius = 1.0
 height = 0.5
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r1ce8"]
+albedo_color = Color(0.70111763, 0.6971226, 0.7130963, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w6r2s"]
 albedo_color = Color(0, 1, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_77gyq"]
-blend_mode = 1
-albedo_color = Color(0.6789437, 0.6789437, 0.6789437, 1)
 
 [node name="target" type="AnimatableBody3D" unique_id=177734097 node_paths=PackedStringArray("target_surface_and_dir", "debug_hit_show")]
 sync_to_physics = false
@@ -44,7 +44,7 @@ target_surface_and_dir = NodePath("target_col/surface")
 debug_hit_show = NodePath("target_col/surface/CSGCylinder3D")
 
 [node name="target_col" type="CollisionShape3D" parent="." unique_id=1831330770]
-transform = Transform3D(1, 0, 0, 0, 0.25881904, -0.96592575, 0, 0.96592575, 0.25881904, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.9999999, 0, 0.9999999, -4.3711385e-08, 0, 0, 0)
 shape = SubResource("CylinderShape3D_w6r2s")
 
 [node name="sync_ring_sizes" type="Node" parent="target_col" unique_id=1065290330 node_paths=PackedStringArray("target", "rings")]
@@ -72,17 +72,19 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ql0dj")
 
 [node name="target_white" type="MeshInstance3D" parent="target_col/target_rings" unique_id=1347144807]
 mesh = SubResource("CylinderMesh_w6r2s")
+surface_material_override/0 = SubResource("StandardMaterial3D_r1ce8")
 
 [node name="surface" type="Node3D" parent="target_col" unique_id=1060827699]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="target_col/surface" unique_id=668342143]
+visible = false
 radius = 0.03
 height = 0.2
 material = SubResource("StandardMaterial3D_w6r2s")
 
 [node name="CamGuide" type="Node3D" parent="." unique_id=1899103036]
-transform = Transform3D(0.8241261, 0.18440385, -0.53554755, 0, 0.94551855, 0.32556814, 0.5664062, -0.26830927, 0.77922654, -1.572, 0.99, 1.967)
+transform = Transform3D(0.8241261, 0.18440385, -0.53554755, -0.14659677, 0.98274446, 0.11279597, 0.54710644, -0.014448553, 0.8369384, -1.572, 0.44716945, 2.1562073)
 script = ExtResource("4_3vybu")
 tags = Array[StringName]([&"target_scored"])
 metadata/_custom_type_script = "uid://b5n8m5utecfk5"
@@ -90,6 +92,8 @@ metadata/_custom_type_script = "uid://b5n8m5utecfk5"
 [node name="ring_glow" type="Node" parent="." unique_id=1251754454 node_paths=PackedStringArray("ring_holder")]
 script = ExtResource("5_77gyq")
 ring_holder = NodePath("../target_col/target_rings")
-glow_mat = SubResource("StandardMaterial3D_77gyq")
+glow_mat = ExtResource("4_quol7")
+glow_time = 0.8
+turn_off_param = "turn_off"
 
 [connection signal="ring_hit" from="." to="ring_glow" method="glow_a_ring_from_arrow_hit"]

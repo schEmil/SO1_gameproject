@@ -4,7 +4,7 @@ class_name Target
 signal target_hit(arrow : ArrowBody3D,points : float)
 signal ring_hit(arrow : ArrowBody3D,ring_num : int)
 
-## ordered by ring distance and then points awardedS
+## ordered by ring distance and then points awardedS. the first ring in the array is the smallest mid ring and the last one is the biggest outside ring
 @export var point_rings : Array[Vector2] = []
 @export var default_points : float = 10.0
 ##y basis should point away in goal direction. and the node should be placed at in the middle the face where the arrow bursts through.
@@ -30,18 +30,16 @@ func calc_point_from_hit(ring_dist : float = 0.0) -> float:
 	return point_rings[ring].y
 
 func calc_ring_hit(ring_dist : float = 0.0) -> int:
-	var closest_ring : int = 0
-	var closest_dist : float = 9999999.9
+	var the_ring_hit : int = 0
 	var cur_ring : int = 0
 	
 	for ring : Vector2 in point_rings:
-		var dist : float = abs(ring.x-ring_dist)
-		if dist < closest_dist:
-			closest_ring = cur_ring
-			closest_dist = dist
+		if ring_dist > ring.x:
+			if cur_ring +1 < point_rings.size():
+				the_ring_hit = cur_ring +1
 		
 		cur_ring += 1
-	return closest_ring
+	return the_ring_hit
 
 func calc_pierce_distance_to_center(point : Vector3) -> float:
 	var global_arrow_pos : Vector3 = point
@@ -49,7 +47,8 @@ func calc_pierce_distance_to_center(point : Vector3) -> float:
 	
 	
 	var aligned_pos : Vector3 = flatten_vec3(target_surface_and_dir.to_local(global_arrow_pos),Vector3.UP)
-	var dist : float = target_surface_and_dir.global_position.distance_to(point)
+	#var dist : float = target_surface_and_dir.global_position.distance_to(global_arrow_pos)
+	var dist : float = aligned_pos.length()
 	if debug_hit_show:
 		debug_hit_show.global_position = global_arrow_pos
 	print("dist: "+str(dist))

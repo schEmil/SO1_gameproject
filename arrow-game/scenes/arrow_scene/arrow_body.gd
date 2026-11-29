@@ -19,15 +19,21 @@ signal hit_something(hit_thing : Node3D,point : Vector3, normal : Vector3)
 func on_ray_hit_something(body : Node3D,hit_point : Vector3, normal : Vector3):
 	active_flying = false
 	enabled = false
+	set_deferred("process_mode",ProcessMode.PROCESS_MODE_DISABLED)
 	#test_to place arrow more precisely by proxy
 	#global_transform = global_transform.interpolate_with(prev_global_trans,0.5)
 	
+	var body_arrow_hit_type : String = "" 
+	if body.has_meta("arrow_hit_type"):
+		body_arrow_hit_type = body.get_meta("arrow_hit_type")
+	trigger_arrow_hit_type_effect(body_arrow_hit_type)
+	var body_arrow_hit_material : String = "" 
+	if body.has_meta("arrow_hit_mat"):
+		body_arrow_hit_type = body.get_meta("arrow_hit_mat")
 	
 	
-	set_deferred("process_mode",ProcessMode.PROCESS_MODE_DISABLED)
-	
-	reparent.call_deferred(body)
-	#global_position -= velocity.normalized()*0.005
+	if body_arrow_hit_material == "":
+		reparent.call_deferred(body)
 	
 	hit_something.emit(body,hit_point,normal)
 	if body is Target:
@@ -56,3 +62,13 @@ func align_with_y(xform : Basis, new_y : Vector3):
 	xform.x = -xform.z.cross(new_y)
 	xform = xform.orthonormalized()
 	return xform
+
+func trigger_arrow_hit_type_effect(arrow_hit_type : String = ""):
+	if arrow_hit_type == "grass":
+		##spawn grass particles on the hit point and play grass hit sound
+		pass
+
+func trigger_arrow_hit_mat_behaviour(arrow_hit_mat : String = ""):
+	if arrow_hit_mat == "bounce":
+		##bounce the arrow in a mirrored direction
+		pass

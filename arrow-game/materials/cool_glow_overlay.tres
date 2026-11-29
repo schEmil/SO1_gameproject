@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://by4osdkiyp1kw"]
+
+[ext_resource type="Shader" uid="uid://cl4pa5v5253a7" path="res://shaders/cool_glow_overlay_shader.gdshader" id="1_5bn0g"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_5bn0g")
+shader_parameter/multiply = 2.0
+shader_parameter/add = 2.0
+shader_parameter/UV_mid = Vector2(0.25, 0.75)
+shader_parameter/ring_amounts = 5.83
+shader_parameter/time_speed = -1.6
+shader_parameter/effect = 1.55
+shader_parameter/turn_off = 1.0
