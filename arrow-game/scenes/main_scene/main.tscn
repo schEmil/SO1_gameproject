@@ -58,6 +58,10 @@ _data = {
 &"moving_wall": SubResource("Animation_owwxs")
 }
 
+[sub_resource type="LabelSettings" id="LabelSettings_w6r2s"]
+font_size = 64
+font_color = Color(0.2, 0.75686276, 0.36078432, 1)
+
 [node name="Node3D" type="Node3D" unique_id=994412881]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=993171912]
@@ -99,3 +103,30 @@ autoplay = &"moving_wall"
 
 [node name="target2" parent="." unique_id=177734097 instance=ExtResource("9_7sxug")]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, -13)
+
+[node name="point_ui" type="Control" parent="." unique_id=764259187]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="point_label" type="Label" parent="point_ui" unique_id=1763548957]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.5
+offset_top = -88.0
+offset_right = 150.5
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "POINTS: 0"
+label_settings = SubResource("LabelSettings_w6r2s")
