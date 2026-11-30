@@ -10,8 +10,8 @@
 [ext_resource type="Script" uid="uid://br3g62cnd124x" path="res://scenes/bow_scene/bow_point_counter.gd" id="8_871hi"]
 
 [sub_resource type="Curve" id="Curve_fe10e"]
-_data = [Vector2(0, 0), 0.0, 0.28792888, 0, 0, Vector2(0.6057692, 0.2916667), 0.74603224, 0.74603224, 0, 0, Vector2(1, 1), 3.2500002, 0.0, 0, 0]
-point_count = 3
+_data = [Vector2(0, 0), 0.0, 0.38999963, 0, 0, Vector2(1, 1), 2.7513242, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_y24u2"]
 offsets = PackedFloat32Array(0.0125, 1)
@@ -100,8 +100,9 @@ metadata/_custom_type_script = "uid://b5n8m5utecfk5"
 script = ExtResource("7_70b2r")
 bow_tags = Array[String](["bow1"])
 
-[node name="point_counter" type="Node" parent="." unique_id=820522974]
+[node name="point_counter" type="Node" parent="." unique_id=820522974 node_paths=PackedStringArray("connected_arrow_spawner")]
 script = ExtResource("8_871hi")
+connected_arrow_spawner = NodePath("../arrow_spawner")
 
 [connection signal="started_charging" from="bow_charge_input" to="emit_to_global" method="emit_bow_charge_start" unbinds=1]
 [connection signal="stopped_charging" from="bow_charge_input" to="arrow_spawner" method="spawn_arrow"]

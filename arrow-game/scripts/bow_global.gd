@@ -14,3 +14,5 @@ signal bow_charge_started(bow_tags : Array[String])
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("reset"):
 		get_tree().reload_current_scene()
+	if event.is_action_pressed("test_quit"):
+		get_tree().quit()
