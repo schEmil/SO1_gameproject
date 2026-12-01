@@ -2,6 +2,7 @@ extends Node
 class_name BowChargeInput
 
 @export var charge_input_action : String = "charge1"
+@export var input_press : bool = false
 
 @export var charge_speed_a_sec : float = 10.0
 @export var charge_max : float = 20.0
@@ -28,7 +29,7 @@ var act_cur_charge : float = 0.0 :
 
 var charging : bool = false :
 	get():
-		return not Input.is_action_pressed(charge_input_action) and charge_started
+		return ((not Input.is_action_pressed(charge_input_action) and not input_press) or ( Input.is_action_pressed(charge_input_action) and  input_press)) and charge_started
 
 signal started_charging(charge_am : float)
 signal stopped_charging(charge_am : float)
@@ -43,9 +44,15 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_released(charge_input_action):
-		start_charge()
+		if not input_press:
+			start_charge()
+		else:
+			stop_charge()
 	elif event.is_action_pressed(charge_input_action):
-		stop_charge()
+		if not input_press:
+			stop_charge()
+		else:
+			start_charge()
 
 func start_charge():
 	if cur_charge_cool > 0.0:

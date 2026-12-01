@@ -1,0 +1,485 @@
+[gd_scene format=3 uid="uid://qm8lafirjw77"]
+
+[ext_resource type="Texture2D" uid="uid://dbquhkaya37n6" path="res://textures/target_circle.png" id="1_4c114"]
+[ext_resource type="Script" uid="uid://ccg1smb1hqa1u" path="res://scenes/reaction_game/main_scene/reaction_time_minigame.gd" id="1_32b8r"]
+[ext_resource type="Texture2D" uid="uid://la7uhtwruv0m" path="res://textures/arrow.png" id="2_5ybyv"]
+[ext_resource type="Texture2D" uid="uid://ceormye0b1kq7" path="res://textures/smoke_cloud.png" id="2_32b8r"]
+[ext_resource type="Script" uid="uid://by1uy12oyys5" path="res://scenes/reaction_game/main_scene/reaction_time_show.gd" id="4_85aj2"]
+[ext_resource type="Script" uid="uid://cdl3eqip8mqvk" path="res://scenes/reaction_game/main_scene/start_stop_control.gd" id="6_ghhlf"]
+[ext_resource type="Texture2D" uid="uid://imo4pf2f8nx7" path="res://textures/load.png" id="7_e1gw6"]
+[ext_resource type="Script" uid="uid://ci6y64oa27f8v" path="res://scenes/reaction_game/main_scene/rotate.gd" id="8_0dbs7"]
+
+[sub_resource type="Animation" id="Animation_32b8r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("target:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("target:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Arrow:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1261, 847.0001)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Arrow:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.539454]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Arrow:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Arrow:skew")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Arrow:self_modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("try again:self_modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("try again:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_85aj2"]
+resource_name = "hit"
+length = 1.2666667
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("target")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.93333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"hide"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("target:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335, 0.099999994, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.8, 0.2), Vector2(0.5, 0.5), Vector2(0.5, 0.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("target:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4, 0.93333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Arrow:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.10000001),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1261, 847.0001), Vector2(991, 609.00006), Vector2(1111, 646.99994)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Arrow:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.10000001),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [2.539454, 2.88852, 2.1816616]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Arrow:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.10000001),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(4.23, 0.29), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Arrow:skew")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.10000001),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Arrow:self_modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.56666666, 0.96666664),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("try again:self_modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.8333333, 1.2666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("try again:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_5ybyv"]
+resource_name = "react"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("target")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"show"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("target:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.45, 0.55), Vector2(0.5, 0.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("target:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Arrow:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("try again:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("try again:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ghhlf"]
+_data = {
+&"RESET": SubResource("Animation_32b8r"),
+&"hit": SubResource("Animation_85aj2"),
+&"react": SubResource("Animation_5ybyv")
+}
+
+[sub_resource type="Curve" id="Curve_85aj2"]
+_data = [Vector2(0, 0.5729167), 0.0, 3.3531744, 0, 0, Vector2(0.33076924, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.73863643, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_jg1vx"]
+curve = SubResource("Curve_85aj2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_w6r2s"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 164.5
+angle_min = -171.99998
+angle_max = 118.000015
+angular_velocity_min = -160.66002
+angular_velocity_max = 72.04998
+radial_velocity_min = 264.45996
+radial_velocity_max = 442.94998
+gravity = Vector3(0, 98, 0)
+scale_min = 0.5
+scale_max = 1.25
+scale_curve = SubResource("CurveTexture_jg1vx")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4c114"]
+font_size = 87
+
+[sub_resource type="LabelSettings" id="LabelSettings_w6r2s"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_jg1vx"]
+font_size = 46
+font_color = Color(1, 1, 1, 0.60784316)
+
+[node name="reaction_time_minigame" type="Control" unique_id=1089144530 node_paths=PackedStringArray("random_timer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_32b8r")
+random_timer = NodePath("random_wait")
+
+[node name="random_wait" type="Timer" parent="." unique_id=1630804988]
+one_shot = true
+
+[node name="target_anim" type="AnimationPlayer" parent="." unique_id=97629906]
+libraries/ = SubResource("AnimationLibrary_ghhlf")
+autoplay = &"hit"
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=816006861]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(1261, 847.0001)
+rotation = 2.539454
+texture = ExtResource("2_5ybyv")
+
+[node name="target" type="Sprite2D" parent="." unique_id=1670665086]
+position = Vector2(960, 540)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_4c114")
+
+[node name="smoke" type="GPUParticles2D" parent="target" unique_id=688657594]
+position = Vector2(0, 2)
+scale = Vector2(2, 2)
+emitting = false
+amount = 10
+texture = ExtResource("2_32b8r")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.9
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_w6r2s")
+
+[node name="reaction_time_show" type="Label" parent="." unique_id=707374961 node_paths=PackedStringArray("reaction_game")]
+layout_mode = 0
+anchor_left = 0.29479167
+anchor_top = 0.039814815
+anchor_right = 0.7109375
+anchor_bottom = 0.25648147
+label_settings = SubResource("LabelSettings_4c114")
+horizontal_alignment = 1
+script = ExtResource("4_85aj2")
+reaction_game = NodePath("..")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=95604148]
+z_index = -261
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3372549, 0.654902, 0.57254905, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="start_stop_control" type="Node" parent="." unique_id=1335024113 node_paths=PackedStringArray("reaction_game")]
+script = ExtResource("6_ghhlf")
+reaction_game = NodePath("..")
+
+[node name="retry_dalay" type="Timer" parent="start_stop_control" unique_id=1995974554]
+wait_time = 0.5
+one_shot = true
+
+[node name="try again" type="Label" parent="." unique_id=1280615737]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.5
+offset_top = -44.0
+offset_right = 272.5
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "shoot again or press right arrow key to retry"
+label_settings = SubResource("LabelSettings_w6r2s")
+
+[node name="Load" type="Sprite2D" parent="." unique_id=744099296]
+visible = false
+position = Vector2(960, 541)
+texture = ExtResource("7_e1gw6")
+script = ExtResource("8_0dbs7")
+
+[node name="Label" type="Label" parent="." unique_id=1363395231]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "\"Esc\" to quit"
+label_settings = SubResource("LabelSettings_jg1vx")
+
+[node name="Label2" type="Label" parent="." unique_id=1148207019]
+layout_mode = 0
+offset_top = 64.0
+offset_right = 511.0
+offset_bottom = 128.0
+text = "\"F\" to toggle fullscreen"
+label_settings = SubResource("LabelSettings_jg1vx")
+
+[connection signal="rand_timer_started" from="." to="try again" method="hide"]
+[connection signal="rand_timer_started" from="." to="Load" method="show"]
+[connection signal="react_ended" from="." to="start_stop_control/retry_dalay" method="start" unbinds=1]
+[connection signal="react_ended" from="." to="target_anim" method="play" unbinds=1 binds= ["hit"]]
+[connection signal="react_started" from="." to="Load" method="hide"]
+[connection signal="react_started" from="." to="target_anim" method="play" binds= ["react"]]
+[connection signal="ready" from="target" to="target" method="hide"]
+[connection signal="visibility_changed" from="target" to="target/smoke" method="restart"]
+[connection signal="timeout" from="start_stop_control/retry_dalay" to="start_stop_control" method="allow_retry_true"]
