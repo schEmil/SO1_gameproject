@@ -5,9 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://la7uhtwruv0m" path="res://textures/arrow.png" id="2_5ybyv"]
 [ext_resource type="Texture2D" uid="uid://ceormye0b1kq7" path="res://textures/smoke_cloud.png" id="2_32b8r"]
 [ext_resource type="Script" uid="uid://by1uy12oyys5" path="res://scenes/reaction_game/main_scene/reaction_time_show.gd" id="4_85aj2"]
+[ext_resource type="Texture2D" uid="uid://ck2md7bue14e6" path="res://textures/star.png" id="5_2vs5l"]
 [ext_resource type="Script" uid="uid://cdl3eqip8mqvk" path="res://scenes/reaction_game/main_scene/start_stop_control.gd" id="6_ghhlf"]
 [ext_resource type="Texture2D" uid="uid://imo4pf2f8nx7" path="res://textures/load.png" id="7_e1gw6"]
 [ext_resource type="Script" uid="uid://ci6y64oa27f8v" path="res://scenes/reaction_game/main_scene/rotate.gd" id="8_0dbs7"]
+[ext_resource type="Script" uid="uid://bi7pt3olufgai" path="res://scenes/reaction_game/main_scene/hide_h.gd" id="9_0dbs7"]
 
 [sub_resource type="Animation" id="Animation_32b8r"]
 length = 0.001
@@ -118,6 +120,70 @@ tracks/8/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_0dbs7"]
+resource_name = "arrow_miss"
+length = 1.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Arrow:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.49999997, 0.6333333, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1267.0001, 971), Vector2(984, 627), Vector2(760, 500), Vector2(435, 382.00003), Vector2(136, 252.00003), Vector2(-117.99999, 254)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Arrow:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.49999997, 0.6333333, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.539454, 2.3125613, 1.2304571, -0.4537856, -3.4819318577286875, -5.794493]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Arrow:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.49999997, 0.6333333, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.83, 1.429), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Arrow:skew")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Arrow:self_modulate")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_85aj2"]
@@ -326,6 +392,7 @@ tracks/5/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ghhlf"]
 _data = {
 &"RESET": SubResource("Animation_32b8r"),
+&"arrow_miss": SubResource("Animation_0dbs7"),
 &"hit": SubResource("Animation_85aj2"),
 &"react": SubResource("Animation_5ybyv")
 }
@@ -353,6 +420,22 @@ scale_min = 0.5
 scale_max = 1.25
 scale_curve = SubResource("CurveTexture_jg1vx")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c07n3"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+emission_shape = 2
+emission_sphere_radius = 164.5
+angle_min = -171.99998
+angle_max = 118.000015
+angular_velocity_min = -160.66002
+angular_velocity_max = 72.04998
+radial_velocity_min = 293.36
+radial_velocity_max = 637.24994
+gravity = Vector3(0, 98, 0)
+scale_min = 0.5
+scale_max = 1.25
+scale_curve = SubResource("CurveTexture_jg1vx")
+
 [sub_resource type="LabelSettings" id="LabelSettings_4c114"]
 font_size = 87
 
@@ -372,6 +455,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_32b8r")
 random_timer = NodePath("random_wait")
+max_time = 8.0
+min_time = 3.0
 
 [node name="random_wait" type="Timer" parent="." unique_id=1630804988]
 one_shot = true
@@ -388,6 +473,7 @@ rotation = 2.539454
 texture = ExtResource("2_5ybyv")
 
 [node name="target" type="Sprite2D" parent="." unique_id=1670665086]
+visible = false
 position = Vector2(960, 540)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_4c114")
@@ -403,6 +489,18 @@ one_shot = true
 explosiveness = 0.9
 draw_order = 0
 process_material = SubResource("ParticleProcessMaterial_w6r2s")
+
+[node name="stars" type="GPUParticles2D" parent="target" unique_id=266678483]
+z_index = -1
+position = Vector2(0, 2)
+scale = Vector2(2, 2)
+emitting = false
+texture = ExtResource("5_2vs5l")
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.9
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_c07n3")
 
 [node name="reaction_time_show" type="Label" parent="." unique_id=707374961 node_paths=PackedStringArray("reaction_game")]
 layout_mode = 0
@@ -450,7 +548,7 @@ offset_right = 272.5
 offset_bottom = 44.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "shoot again or press right arrow key to retry"
+text = "press space to to retry"
 label_settings = SubResource("LabelSettings_w6r2s")
 
 [node name="Load" type="Sprite2D" parent="." unique_id=744099296]
@@ -459,14 +557,20 @@ position = Vector2(960, 541)
 texture = ExtResource("7_e1gw6")
 script = ExtResource("8_0dbs7")
 
-[node name="Label" type="Label" parent="." unique_id=1363395231]
+[node name="Control" type="Control" parent="." unique_id=825899080]
+anchors_preset = 0
+offset_right = 986.0
+offset_bottom = 472.0
+script = ExtResource("9_0dbs7")
+
+[node name="Label" type="Label" parent="Control" unique_id=1363395231]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_right = 270.0
+offset_bottom = 64.0
 text = "\"Esc\" to quit"
 label_settings = SubResource("LabelSettings_jg1vx")
 
-[node name="Label2" type="Label" parent="." unique_id=1148207019]
+[node name="Label2" type="Label" parent="Control" unique_id=1148207019]
 layout_mode = 0
 offset_top = 64.0
 offset_right = 511.0
@@ -474,12 +578,22 @@ offset_bottom = 128.0
 text = "\"F\" to toggle fullscreen"
 label_settings = SubResource("LabelSettings_jg1vx")
 
+[node name="Label3" type="Label" parent="Control" unique_id=151823514]
+layout_mode = 0
+offset_top = 121.0
+offset_right = 511.0
+offset_bottom = 185.0
+text = "\"H\" to hide controls"
+label_settings = SubResource("LabelSettings_jg1vx")
+
 [connection signal="rand_timer_started" from="." to="try again" method="hide"]
 [connection signal="rand_timer_started" from="." to="Load" method="show"]
 [connection signal="react_ended" from="." to="start_stop_control/retry_dalay" method="start" unbinds=1]
+[connection signal="react_ended" from="." to="target/stars" method="restart" unbinds=1]
 [connection signal="react_ended" from="." to="target_anim" method="play" unbinds=1 binds= ["hit"]]
 [connection signal="react_started" from="." to="Load" method="hide"]
 [connection signal="react_started" from="." to="target_anim" method="play" binds= ["react"]]
 [connection signal="ready" from="target" to="target" method="hide"]
 [connection signal="visibility_changed" from="target" to="target/smoke" method="restart"]
+[connection signal="missed" from="start_stop_control" to="target_anim" method="play" binds= ["arrow_miss"]]
 [connection signal="timeout" from="start_stop_control/retry_dalay" to="start_stop_control" method="allow_retry_true"]
